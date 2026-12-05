@@ -65,6 +65,12 @@ with right:
     sun_el_b = st.number_input("Sun elevation B (degrees)", min_value=0.0, max_value=90.0, value=28.0, key="sun_el_b")
     sun_az_b = st.number_input("Sun azimuth B (degrees)", min_value=0.0, max_value=360.0, value=110.0, key="sun_az_b")
 
+strategy_choice = st.selectbox(
+    "Matching strategy",
+    ["Auto (recommended)", "classical", "invariant", "structural"],
+    help="For a controlled identical-image sanity check, choose classical. Auto uses the reliability-aware router."
+)
+
 if st.button("Run LunarMatch", type="primary", use_container_width=True):
     if upload_a is None or upload_b is None:
         st.error("Please upload both Image A and Image B.")
@@ -76,7 +82,7 @@ if st.button("Run LunarMatch", type="primary", use_container_width=True):
             meta_b = make_meta(sensor_b, gsd_b, sun_el_b, sun_az_b)
 
             with st.spinner("Estimating difficulty, selecting a strategy, and verifying matches..."):
-                result = LunarMatch().run(img_a, img_b, meta_a, meta_b)
+                result = LunarMatch().run(\n                    img_a, img_b, meta_a, meta_b,\n                    force_strategy=None if strategy_choice == "Auto (recommended)" else strategy_choice,\n                )
 
             st.markdown("## Matching result")
             if result.status == "ACCEPT":
