@@ -82,7 +82,10 @@ if st.button("Run LunarMatch", type="primary", use_container_width=True):
             meta_b = make_meta(sensor_b, gsd_b, sun_el_b, sun_az_b)
 
             with st.spinner("Estimating difficulty, selecting a strategy, and verifying matches..."):
-                result = LunarMatch().run(\n                    img_a, img_b, meta_a, meta_b,\n                    force_strategy=None if strategy_choice == "Auto (recommended)" else strategy_choice,\n                )
+                result = LunarMatch().run(
+                    img_a, img_b, meta_a, meta_b,
+                    force_strategy=None if strategy_choice == "Auto (recommended)" else strategy_choice,
+                )
 
             st.markdown("## Matching result")
             if result.status == "ACCEPT":
