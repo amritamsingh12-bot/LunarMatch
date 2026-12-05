@@ -99,17 +99,18 @@ if st.button("Run LunarMatch", type="primary", use_container_width=True):
 
             if result.H is not None:
                 h, w = img_a.shape[:2]
-                if img_a.ndim == 3:
-                    display_a = cv2.cvtColor(img_a, cv2.COLOR_BGR2RGB)
-                else:
-                    display_a = img_a
+                # The matching pipeline operates on grayscale images; use the same
+                # representation here so mixed grayscale/RGB uploads can be previewed.
+                def preview_gray(image):
+                    if image.ndim == 3:
+                        image = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+                    if image.dtype != np.uint8:
+                        lo, hi = np.percentile(image, [0.5, 99.5])
+                        image = np.clip((image - lo) / max(hi - lo, 1e-9) * 255, 0, 255).astype(np.uint8)
+                    return cv2.cvtColor(image, cv2.COLOR_GRAY2RGB)
+                display_a = preview_gray(img_a)
                 warped = cv2.warpPerspective(img_b, result.H, (w, h))
-                if warped.ndim == 3:
-                    warped = cv2.cvtColor(warped, cv2.COLOR_BGR2RGB)
-                if display_a.ndim == 2:
-                    display_a = cv2.cvtColor(display_a, cv2.COLOR_GRAY2RGB)
-                if warped.ndim == 2:
-                    warped = cv2.cvtColor(warped, cv2.COLOR_GRAY2RGB)
+                warped = preview_gray(warped)
                 overlay = cv2.addWeighted(display_a, 0.5, warped, 0.5, 0)
                 st.markdown("### Alignment preview")
                 st.image(overlay, caption="Image B warped into Image A coordinates and blended with Image A", use_container_width=True)
