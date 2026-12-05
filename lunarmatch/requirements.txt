@@ -8,3 +8,4 @@ matplotlib
 # optional: learned strategy (LoFTR)
 # torch
 # kornia
+streamlit>=1.35
