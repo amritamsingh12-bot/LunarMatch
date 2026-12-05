@@ -1,0 +1,6 @@
+{
+  "n_pairs": 150,
+  "success_threshold_px": 3.0,
+  "ECE_v1_R=1-D": 0.3120145728354364,
+  "ECE_v2_predicted_P": 0.1141090612184448
+}

@@ -1,0 +1,10 @@
+numpy
+scipy
+opencv-python>=4.8      # needs SIFT + USAC_MAGSAC (tested with 5.0)
+scikit-learn
+scikit-image
+pandas
+matplotlib
+# optional: learned strategy (LoFTR)
+# torch
+# kornia

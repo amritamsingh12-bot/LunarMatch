@@ -1,0 +1,8 @@
+,correct_accepted_%,silent_failure_%,abstain/reject_%,selective_acc_%,mean_runtime_s
+always classical,14.0,1.0,85.0,93.3,0.6
+always invariant,13.0,0.0,87.0,100.0,0.6
+always structural,21.0,0.0,79.0,100.0,0.0
+router v1 (rules),30.0,0.0,70.0,100.0,0.5
+router v2 (learned),34.0,1.0,65.0,97.1,0.1
+"run-all, keep best-A (costly)",37.0,1.0,62.0,97.4,1.2
+oracle (upper bound),37.0,0.0,63.0,100.0,0.0
